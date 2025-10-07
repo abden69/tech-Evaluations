@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نظام تقييم المعلمين</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>📊 نظام تقييم المعلمين</header>
+  <nav>
+    <button onclick="showSection('home')">🏠 الرئيسية</button>
+    <button onclick="showSection('teachers')">👨‍🏫 المعلمون</button>
+    <button onclick="showSection('criteria')">📝 عناصر التقييم</button>
+    <button onclick="showSection('evaluations')">📋 التقييمات</button>
+    <button onclick="showSection('users')">👥 المستخدمون</button>
+    <button onclick="showSection('reports')">📑 التقارير</button>
+      <button onclick="logout()">🚪 خروج</button>
+  </nav>
+
+  <!-- الرئيسية -->
+  <section id="home" class="active">
+    <h2>مرحبًا بك في نظام تقييم المعلمين</h2>
+    <p>اختر من القائمة أعلاه لإدارة النظام.</p>
+  </section>
+
+  <!-- المعلمون -->
+  <section id="teachers">
+    <h2>إدارة المعلمين</h2>
+    <form id="teacherForm">
+      <input type="text" id="tName" placeholder="اسم المعلم" required>
+      <input type="text" id="tSubject" placeholder="المادة" required>
+      <input type="text" id="tId" placeholder="الرقم الوظيفي">
+      <input type="email" id="tEmail" placeholder="البريد الإلكتروني">
+      <input type="text" id="tPhone" placeholder="رقم الهاتف">
+      <button type="submit">➕ إضافة</button>
+    </form>
+    <table id="teachersTable">
+      <thead><tr><th>الاسم</th><th>المادة</th><th>الرقم الوظيفي</th><th>البريد</th><th>الهاتف</th><th>إجراءات</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- عناصر التقييم -->
+  <section id="criteria">
+    <h2>إدارة عناصر التقييم</h2>
+    <form id="criteriaForm">
+      <input type="text" id="cName" placeholder="اسم العنصر" required>
+      <input type="text" id="cDesc" placeholder="الوصف (اختياري)">
+      <input type="number" id="cMax" placeholder="الدرجة القصوى" required>
+      <button type="submit">➕ إضافة</button>
+    </form>
+    <table id="criteriaTable">
+      <thead><tr><th>العنصر</th><th>الوصف</th><th>الدرجة القصوى</th><th>إجراءات</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- التقييمات -->
+  <section id="evaluations">
+    <h2>التقييمات</h2>
+    <form id="evaluationForm">
+      <select id="eTeacher" required></select>
+      <select id="eCriteria" required></select>
+      <input type="number" id="eScore" placeholder="الدرجة" required>
+      <button type="submit">➕ إضافة</button>
+    </form>
+    <table id="evaluationsTable">
+      <thead><tr><th>المعلم</th><th>العنصر</th><th>الدرجة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h3>📊 ملخص المتوسطات</h3>
+    <table id="summaryTable">
+      <thead><tr><th>المعلم</th><th>مجموع درجات التقييم</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- المستخدمون -->
+  <section id="users">
+    <h2>إدارة المستخدمين</h2>
+    <form id="userForm">
+      <input type="text" id="uName" placeholder="اسم المستخدم" required>
+      <input type="email" id="uEmail" placeholder="البريد الإلكتروني">
+      <select id="uRole" required>
+        <option value="مدير">مدير</option>
+        <option value="وكيل">وكيل</option>
+        <option value="مشرف">مشرف</option>
+      </select>
+      <input type="password" id="uPassword" placeholder="كلمة المرور" required>
+      <button type="button" onclick="togglePassword()">👁️</button>
+      <button type="submit">➕ إضافة</button>
+    </form>
+    <table id="usersTable">
+      <thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>كلمة المرور</th><th>إجراءات</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- التقارير -->
+  <section id="reports">
+    <div class="report-header">
+      <img id="schoolLogo" src="" alt="شعار المدرسة" onerror="this.style.display='none'">
+      <h2 contenteditable="true" id="schoolName">اسم المدرسة</h2>
+      <h3>📑 تقرير تقييم المعلمين</h3>
+      <p>تاريخ الطباعة: <span id="reportDate"></span></p>
+    </div>
+    <div class="filters">
+      <label>المعلم: <select id="filterTeacher"></select></label>
+      <label>العنصر: <select id="filterCriteria"></select></label>
+    </div>
+    <canvas id="barChart"></canvas>
+    <canvas id="pieChart"></canvas>
+    <button onclick="printReport()">🖨️ طباعة PDF</button>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
