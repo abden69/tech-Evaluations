@@ -15,3 +15,16 @@ input, select { padding: 5px; margin: 3px; }
 .report-header img { height: 60px; }
 .filters { margin: 15px 0; }
 .filters select { margin-left: 10px; }
+/* تلوين المراكز الأولى */
+.first-place {
+  background-color: #ffd700; /* ذهبي */
+  font-weight: bold;
+}
+.second-place {
+  background-color: #c0c0c0; /* فضي */
+  font-weight: bold;
+}
+.third-place {
+  background-color: #cd7f32; /* برونزي */
+  font-weight: bold;
+}
