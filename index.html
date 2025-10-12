@@ -68,11 +68,20 @@
       <thead><tr><th>المعلم</th><th>العنصر</th><th>الدرجة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
       <tbody></tbody>
     </table>
-    <h3>📊 ملخص المتوسطات</h3>
-    <table id="summaryTable">
-      <thead><tr><th>المعلم</th><th>مجموع درجات التقييم</th></tr></thead>
-      <tbody></tbody>
-    </table>
+    <h3>📊 ملخص تقييمات المعلمين</h3>
+<button onclick="printSummary()" style="margin-bottom:10px;color: rgb(10, 112, 41);font-size: 20px;">🖨️ طباعة الملخص</button>
+
+<table id="summaryTable">
+  <thead>
+    <tr>
+      <th>الترتيب</th>
+      <th>اسم المعلم</th>
+      <th> مجموع تقييم المعلم</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
   </section>
 
   <!-- المستخدمون -->
@@ -83,7 +92,7 @@
       <input type="email" id="uEmail" placeholder="البريد الإلكتروني">
       <select id="uRole" required>
         <option value="مدير">مدير</option>
-        <option value="وكيل">وكيل</option>
+        <option value="معلم">معلم</option>
         <option value="مشرف">مشرف</option>
       </select>
       <input type="password" id="uPassword" placeholder="كلمة المرور" required>
